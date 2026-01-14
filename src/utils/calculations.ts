@@ -173,7 +173,7 @@ export function calculateNetValue(
   // Annual credits (hotel credits)
   let annualCredits = 0;
   if (card.annualCredits.travelHotel && inputs.hotelSpendAmount > 0) {
-    annualCredits = card.annualCredits.travelHotel;
+    annualCredits = Math.min(inputs.hotelSpendAmount, card.annualCredits.travelHotel);
   }
 
   // Sign-up bonuses (points and status)
