@@ -29,30 +29,39 @@ export function calculateAnnualPoints(card: Card, inputs: UserInputs): PointsBre
   // Everyday points
   const everydayPoints = annualEveryday * card.pointRates.everyday;
 
-  // Dining points (Obsidian: 3X if selected, others: 1X via everyday)
+  // Dining points (Obsidian: 3X if selected, Palladium: 2X, others: 1X via everyday)
   let diningPoints = 0;
   if (card.id === 'obsidian' && inputs.obsidianCategory === 'dining') {
     diningPoints = annualDining * (card.pointRates.dining || 1);
+  } else if (card.id === 'palladium') {
+    // Palladium: 2X on all spending including dining
+    diningPoints = annualDining * card.pointRates.everyday;
   } else if (card.id !== 'obsidian') {
-    // For non-Obsidian cards, dining goes to everyday category
+    // For other non-Obsidian cards, dining goes to everyday category
     diningPoints = 0; // Already counted in everyday
   }
 
-  // Grocery points (Obsidian: 3X if selected, capped at $25K/year)
+  // Grocery points (Obsidian: 3X if selected capped at $25K/year, Palladium: 2X, others: 1X via everyday)
   let groceryPoints = 0;
   if (card.id === 'obsidian' && inputs.obsidianCategory === 'grocery') {
     const groceryCap = 25000;
     const cappedGrocery = Math.min(annualGrocery, groceryCap);
     groceryPoints = cappedGrocery * (card.pointRates.grocery || 1);
+  } else if (card.id === 'palladium') {
+    // Palladium: 2X on all spending including grocery
+    groceryPoints = annualGrocery * card.pointRates.everyday;
   } else if (card.id !== 'obsidian') {
-    // For non-Obsidian cards, grocery goes to everyday category
+    // For other non-Obsidian cards, grocery goes to everyday category
     groceryPoints = 0; // Already counted in everyday
   }
 
-  // Travel points (Obsidian: 2X, others: 1X via everyday)
+  // Travel points (Obsidian: 2X, Palladium: 2X, others: 1X via everyday)
   let travelPoints = 0;
   if (card.pointRates.travel) {
     travelPoints = annualTravel * card.pointRates.travel;
+  } else if (card.id === 'palladium') {
+    // Palladium: 2X on all spending including travel
+    travelPoints = annualTravel * card.pointRates.everyday;
   }
 
   // Partner restaurants (varies by card and Obsidian category choice)
@@ -73,7 +82,11 @@ export function calculateAnnualPoints(card: Card, inputs: UserInputs): PointsBre
 
   // For non-Obsidian cards, add dining and grocery to everyday if not already counted
   let adjustedEverydayPoints = everydayPoints;
-  if (card.id !== 'obsidian') {
+  if (card.id === 'palladium') {
+    // Palladium: dining, grocery, and travel are calculated separately at 2X
+    // Only everyday spending goes to everyday category
+    adjustedEverydayPoints = everydayPoints;
+  } else if (card.id !== 'obsidian') {
     adjustedEverydayPoints += annualDining + annualGrocery;
   } else if (inputs.obsidianCategory === 'dining') {
     adjustedEverydayPoints += annualGrocery; // Grocery not selected, goes to everyday
@@ -82,7 +95,10 @@ export function calculateAnnualPoints(card: Card, inputs: UserInputs): PointsBre
   }
 
   // For non-Obsidian cards, add travel to everyday if not already counted
-  if (!card.pointRates.travel) {
+  if (card.id === 'palladium') {
+    // Palladium: travel is calculated separately at 2X
+    // Do nothing, travelPoints already calculated above
+  } else if (!card.pointRates.travel) {
     adjustedEverydayPoints += annualTravel;
   }
 
