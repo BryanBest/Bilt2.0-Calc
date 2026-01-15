@@ -203,13 +203,10 @@ export function calculateNetValue(
     // Bilt Cash sign-up bonus already included in biltCashBreakdown
   }
 
-  // Benefit values (optional)
+  // Benefit values (Priority Pass)
   let benefitValues = 0;
-  if (inputs.includeBenefitValues) {
-    if (card.benefits.priorityPass) {
-      benefitValues += card.benefits.priorityPass;
-    }
-    // Add other benefit values if needed
+  if (card.benefits.priorityPass && inputs.priorityPassValue > 0) {
+    benefitValues += inputs.priorityPassValue;
   }
 
   // Transaction fee for Max Points option (if not fully covered by Bilt Cash)

@@ -58,7 +58,7 @@ export interface UserInputs {
   // Valuation preferences
   pointsValueCents: number; // cents per point
   biltCashValue: number; // dollar value per $1 of Bilt Cash (default 1.0)
-  includeBenefitValues: boolean;
+  priorityPassValue: number; // user's valuation of Priority Pass benefit ($/year)
   
   // Optional advanced
   hotelSpendAmount: number; // Annual amount spent on hotel bookings through Bilt Travel Portal

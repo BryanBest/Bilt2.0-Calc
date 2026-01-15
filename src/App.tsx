@@ -22,7 +22,7 @@ const defaultInputs: UserInputs = {
   monthlyBiltCashForRent: 0,
   pointsValueCents: 1.5,
   biltCashValue: 1.0,
-  includeBenefitValues: false,
+  priorityPassValue: 200,
   hotelSpendAmount: 0,
   calculationMode: 'first-year',
 };

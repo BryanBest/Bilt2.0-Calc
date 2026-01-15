@@ -324,17 +324,18 @@ export default function InputForm({ inputs, onInputChange }: InputFormProps) {
         </div>
 
         <div>
-          <label className="flex items-center">
-            <input
-              type="checkbox"
-              checked={inputs.includeBenefitValues}
-              onChange={(e) => onInputChange('includeBenefitValues', e.target.checked)}
-              className="mr-2"
-            />
-            <span className="text-sm text-gray-700">
-              Include premium benefit values (e.g., Priority Pass $469/year)
-            </span>
+          <label className="block text-sm font-medium text-gray-700 mb-1">
+            Priority Pass Value ($/year)
           </label>
+          <input
+            type="number"
+            min="0"
+            step="0.01"
+            value={inputs.priorityPassValue || ''}
+            onChange={(e) => onInputChange('priorityPassValue', parseFloat(e.target.value) || 0)}
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <p className="text-xs text-gray-500 mt-1">Enter what you value Priority Pass at (default: $200/year)</p>
         </div>
 
         {/* Optional Advanced */}
